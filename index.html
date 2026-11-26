@@ -76,7 +76,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(247, 247, 245, 0.9);
+      background: rgba(247, 247, 245, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-light);
     }
@@ -85,8 +85,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
-      gap: 20px;
+      min-height: 76px;
+      padding: 10px 0;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -124,7 +126,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       font-size: 0.875rem;
       font-weight: 500;
       color: var(--text-secondary);
@@ -137,7 +139,8 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* ==================== BUTTONS ==================== */
@@ -148,8 +151,8 @@
       gap: 8px;
       font-family: 'Inter', sans-serif;
       font-weight: 600;
-      font-size: 0.875rem;
-      padding: 11px 20px;
+      font-size: 0.85rem;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
@@ -178,7 +181,7 @@
     }
 
     .btn-lg {
-      padding: 15px 28px;
+      padding: 15px 26px;
       font-size: 0.95rem;
       border-radius: 10px;
     }
@@ -314,6 +317,10 @@
 
     .summary-card .btn {
       width: 100%;
+    }
+
+    .summary-card .btn + .btn {
+      margin-top: 10px;
     }
 
     .card-footnote {
@@ -463,7 +470,7 @@
     .ecosystem-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .ecosystem-panel {
@@ -552,6 +559,19 @@
       margin-bottom: 28px;
     }
 
+    .final-links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .final-links-stack a {
+      color: #E3EBE8;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: underline;
+    }
+
     .checkout-box {
       background: #1D2220;
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -597,6 +617,7 @@
       background: transparent;
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.24);
+      margin-bottom: 10px;
     }
 
     .checkout-box .btn-secondary-dark:hover {
@@ -623,7 +644,7 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 20px;
     }
 
     .footer-links a:hover {
@@ -683,20 +704,28 @@
 
   <!--
     CONFIGURAÇÃO CENTRALIZADA DE LINKS (PARA GITHUB PAGES)
-    Atualize os links abaixo no objeto window.SCHOLAR_LINKS caso precise alterar alguma URL no futuro:
-    - vendas: Página de venda externa / oficial do Método IA Scholar
-    - captura: Página de captura / material gratuito
-    - obrigado: Página de obrigado pós-cadastro / confirmação
-    - comunidade: Link da comunidade / área de membros no Hotmart Club
-    - whatsapp: Link direto do WhatsApp da Dra. Ketry Passos (+55 48 98447-0357)
+    Todos os links oficiais do Método IA Scholar ficam reunidos em window.SCHOLAR_LINKS:
+    - vendas: Página de venda externa oficial
+    - checkout: Página de checkout Hotmart para comprar o curso
+    - captura: Página de captura
+    - obrigado: Página de obrigado
+    - ebookVenda: Página de vendas do ebook (isca)
+    - ebookDownload: Link direto para download do ebook gratuito
+    - acessoSemAcesso: Página de acesso para usuário sem acesso na Hotmart
+    - areaMembros: Link para a área de membros na Hotmart
+    - whatsapp: Link direto para falar com a Dra. Ketry Passos no WhatsApp
   -->
   <script>
     window.SCHOLAR_LINKS = {
       vendas: "https://ketry2003.github.io/metodo-ia-scholar/",
+      checkout: "https://pay.hotmart.com/G107622723E?off=rh3amn4r&hotfeature=51&_hi=eyJjaWQiOiIxNzYwMDEwMTIwMjgyNzI5Mzk3NTA1NzU0MDQxOTAwIiwiYmlkIjoiMTc2MDAxMDEyMDI4MjcyOTM5NzUwNTc1NDA0MTkwMCIsInNpZCI6IjI0N2EyZjU4NTc4MTQyMmNhMzAxMGYxMDU4MTQ4ODlmIn0=.1795701402022&bid=1795701403721",
       captura: "https://trendstech2024.kpages.online/captura",
       obrigado: "https://trendstech2024.kpages.online/obrigado",
-      comunidade: "https://hotmart.com/pt-br/club",
-      whatsapp: "https://wa.me/5548984470357?text=Ol%C3%A1%2C%20Dra.%20Ketry!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20M%C3%A9todo%20IA%20Scholar."
+      ebookVenda: "https://trendstech2024.kpages.online/nova-pagina-79cbf33f-ac3d-4273-b4f0-7a2babad39ca",
+      ebookDownload: "https://hotmart.com/en/club/metodo-ia-scholar/products/8386504/content/y4Pdx12D4x?source=CLASS_MODULES_LIST",
+      acessoSemAcesso: "https://hotmart.com/pt-br/club/metodo-ia-scholar/products/8386504?from=EditProductPage",
+      areaMembros: "https://app.hotmart.com/membership/metodo-ia-scholar/home",
+      whatsapp: "https://api.whatsapp.com/send?phone=5548984470357&text=Ol%C3%A1%20Ketry,%20vim%20pela%20p%C3%A1gina%20e%20quero%20tirar%20d%C3%BAvidas%20sobre%20o%20M%C3%A9todo%20IA%20Scholar"
     };
   </script>
 
@@ -714,16 +743,19 @@
       <nav class="nav-links">
         <a href="#publico">Para quem é</a>
         <a href="#modulos">Módulos</a>
-        <a href="#comunidade">Comunidade Hotmart</a>
+        <a href="#comunidade">Área de Membros</a>
         <a href="#autora">A Autora</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://trendstech2024.kpages.online/captura" target="_blank" rel="noopener noreferrer" data-href="captura" class="btn btn-outline">
-          Página de Captura
+        <a href="https://hotmart.com/en/club/metodo-ia-scholar/products/8386504/content/y4Pdx12D4x?source=CLASS_MODULES_LIST" target="_blank" rel="noopener noreferrer" data-href="ebookDownload" class="btn btn-outline">
+          Baixar Ebook Gratuito
         </a>
-        <a href="https://ketry2003.github.io/metodo-ia-scholar/" target="_blank" rel="noopener noreferrer" data-href="vendas" class="btn btn-primary">
-          Página de Venda
+        <a href="https://app.hotmart.com/membership/metodo-ia-scholar/home" target="_blank" rel="noopener noreferrer" data-href="areaMembros" class="btn btn-outline">
+          Área de Membros
+        </a>
+        <a href="https://pay.hotmart.com/G107622723E?off=rh3amn4r&hotfeature=51&_hi=eyJjaWQiOiIxNzYwMDEwMTIwMjgyNzI5Mzk3NTA1NzU0MDQxOTAwIiwiYmlkIjoiMTc2MDAxMDEyMDI4MjcyOTM5NzUwNTc1NDA0MTkwMCIsInNpZCI6IjI0N2EyZjU4NTc4MTQyMmNhMzAxMGYxMDU4MTQ4ODlmIn0=.1795701402022&bid=1795701403721" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary">
+          Comprar Curso
         </a>
       </div>
     </div>
@@ -741,11 +773,14 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="https://ketry2003.github.io/metodo-ia-scholar/" target="_blank" rel="noopener noreferrer" data-href="vendas" class="btn btn-primary btn-lg">
-              Acessar Página de Venda &rarr;
+            <a href="https://pay.hotmart.com/G107622723E?off=rh3amn4r&hotfeature=51&_hi=eyJjaWQiOiIxNzYwMDEwMTIwMjgyNzI5Mzk3NTA1NzU0MDQxOTAwIiwiYmlkIjoiMTc2MDAxMDEyMDI4MjcyOTM5NzUwNTc1NDA0MTkwMCIsInNpZCI6IjI0N2EyZjU4NTc4MTQyMmNhMzAxMGYxMDU4MTQ4ODlmIn0=.1795701402022&bid=1795701403721" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary btn-lg">
+              Comprar o Curso na Hotmart &rarr;
             </a>
-            <a href="https://trendstech2024.kpages.online/captura" target="_blank" rel="noopener noreferrer" data-href="captura" class="btn btn-outline btn-lg">
-              Ir para Página de Captura
+            <a href="https://hotmart.com/en/club/metodo-ia-scholar/products/8386504/content/y4Pdx12D4x?source=CLASS_MODULES_LIST" target="_blank" rel="noopener noreferrer" data-href="ebookDownload" class="btn btn-outline btn-lg">
+              Download do Ebook Gratuito
+            </a>
+            <a href="https://trendstech2024.kpages.online/nova-pagina-79cbf33f-ac3d-4273-b4f0-7a2babad39ca" target="_blank" rel="noopener noreferrer" data-href="ebookVenda" class="btn btn-outline btn-lg">
+              Página do Ebook (Isca)
             </a>
           </div>
 
@@ -760,7 +795,7 @@
             </div>
             <div class="metric">
               <strong>Hotmart Club</strong>
-              <span>Aulas, materiais e comunidade</span>
+              <span>Área de membros e materiais</span>
             </div>
           </div>
         </div>
@@ -794,14 +829,17 @@
             </li>
             <li>
               <span class="check-icon">&#10003;</span>
-              <span><strong>Comunidade no Hotmart Club</strong> — troca entre pesquisadores e suporte direto.</span>
+              <span><strong>Área de Membros Hotmart</strong> — acesso direto às aulas e conteúdos liberados.</span>
             </li>
           </ul>
 
-          <a href="https://ketry2003.github.io/metodo-ia-scholar/" target="_blank" rel="noopener noreferrer" data-href="vendas" class="btn btn-primary btn-lg">
-            Ver Detalhes na Página de Venda
+          <a href="https://pay.hotmart.com/G107622723E?off=rh3amn4r&hotfeature=51&_hi=eyJjaWQiOiIxNzYwMDEwMTIwMjgyNzI5Mzk3NTA1NzU0MDQxOTAwIiwiYmlkIjoiMTc2MDAxMDEyMDI4MjcyOTM5NzUwNTc1NDA0MTkwMCIsInNpZCI6IjI0N2EyZjU4NTc4MTQyMmNhMzAxMGYxMDU4MTQ4ODlmIn0=.1795701402022&bid=1795701403721" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary btn-lg">
+            Ir para o Checkout do Curso &rarr;
           </a>
-          <p class="card-footnote">Ambiente oficial do Método IA Scholar • Por Dra. Ketry Passos</p>
+          <a href="https://app.hotmart.com/membership/metodo-ia-scholar/home" target="_blank" rel="noopener noreferrer" data-href="areaMembros" class="btn btn-outline">
+            Entrar na Área de Membros
+          </a>
+          <p class="card-footnote">Pagamento processado pela Hotmart • Por Dra. Ketry Passos</p>
         </aside>
       </div>
     </section>
@@ -859,7 +897,7 @@
             <div class="module-badge">M00</div>
             <div>
               <h3>Comece Por Aqui</h3>
-              <p>Boas-vindas, visão geral do método, organização do cronograma e acesso à Área de Downloads e à Comunidade Hotmart.</p>
+              <p>Boas-vindas, visão geral do método, organização do cronograma e acesso à Área de Downloads e à Área de Membros.</p>
             </div>
           </div>
 
@@ -931,51 +969,57 @@
             <div class="module-badge">M09</div>
             <div>
               <h3>Área de Downloads, Bônus e Mentoria</h3>
-              <p>Templates, guias visuais, caderno de prompts atualizado e acompanhamento na comunidade oficial do curso.</p>
+              <p>Templates, guias visuais, caderno de prompts atualizado e acompanhamento no ambiente oficial do curso.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Seção: Ecossistema Hotmart -->
+    <!-- Seção: Ecossistema Hotmart & Materiais -->
     <section id="comunidade" class="section section-alt">
       <div class="container">
         <div class="ecosystem-box">
           <div>
-            <span class="section-kicker">Ambiente Oficial na Hotmart</span>
-            <h2>Área de Membros, Downloads e Comunidade Exclusiva</h2>
+            <span class="section-kicker">Ambiente Oficial na Hotmart &amp; Materiais</span>
+            <h2>Área de Membros, Ebook Gratuito e Acesso na Hotmart</h2>
             <p>
-              Ao confirmar sua inscrição, você entra imediatamente no ambiente do <strong>Método IA Scholar</strong> dentro do <strong>Hotmart Club</strong>. Além das aulas e materiais complementares, você participa da nossa comunidade fechada para tirar dúvidas e acompanhar atualizações.
+              Acesse a área de membros do <strong>Método IA Scholar</strong>, baixe o ebook gratuito ou veja a página de acesso caso o usuário ainda não tenha o acesso liberado na Hotmart.
             </p>
             <div class="ecosystem-actions">
-              <a href="https://hotmart.com/pt-br/club" target="_blank" rel="noopener noreferrer" data-href="comunidade" class="btn btn-primary">
-                Acessar Comunidade Hotmart &rarr;
+              <a href="https://app.hotmart.com/membership/metodo-ia-scholar/home" target="_blank" rel="noopener noreferrer" data-href="areaMembros" class="btn btn-primary">
+                Área de Membros &rarr;
               </a>
-              <a href="https://trendstech2024.kpages.online/obrigado" target="_blank" rel="noopener noreferrer" data-href="obrigado" class="btn btn-outline">
-                Página de Obrigado
+              <a href="https://hotmart.com/en/club/metodo-ia-scholar/products/8386504/content/y4Pdx12D4x?source=CLASS_MODULES_LIST" target="_blank" rel="noopener noreferrer" data-href="ebookDownload" class="btn btn-outline">
+                Download do Ebook Gratuito
+              </a>
+              <a href="https://hotmart.com/pt-br/club/metodo-ia-scholar/products/8386504?from=EditProductPage" target="_blank" rel="noopener noreferrer" data-href="acessoSemAcesso" class="btn btn-outline">
+                Acesso (Usuário sem Acesso)
+              </a>
+              <a href="https://trendstech2024.kpages.online/nova-pagina-79cbf33f-ac3d-4273-b4f0-7a2babad39ca" target="_blank" rel="noopener noreferrer" data-href="ebookVenda" class="btn btn-outline">
+                Página do Ebook (Isca)
               </a>
             </div>
           </div>
 
           <div class="ecosystem-panel">
-            <h3>Incluído no seu acesso:</h3>
+            <h3>Atalhos e Recursos Oficiais:</h3>
             <ul class="check-list" style="margin-bottom:0;">
               <li>
                 <span class="check-icon">&#10003;</span>
-                <span>Aulas objetivas com demonstrações práticas em tela</span>
+                <span><strong>Área de Membros:</strong> acesso direto ao ambiente do aluno na Hotmart</span>
               </li>
               <li>
                 <span class="check-icon">&#10003;</span>
-                <span>Comunidade ativa integrada no Hotmart Club</span>
+                <span><strong>Ebook Gratuito:</strong> download direto do material introdutório</span>
               </li>
               <li>
                 <span class="check-icon">&#10003;</span>
-                <span>Guias em PDF, mapas mentais e checklists para baixar</span>
+                <span><strong>Usuário sem acesso:</strong> página do produto no Hotmart Club para liberação/acesso</span>
               </li>
               <li>
                 <span class="check-icon">&#10003;</span>
-                <span>Certificado digital emitido pela plataforma Hotmart</span>
+                <span><strong>Página de Venda Externa &amp; Captura:</strong> navegação completa do funil</span>
               </li>
             </ul>
           </div>
@@ -1006,11 +1050,11 @@
             Em vez de promessas irreais de “trabalho pronto em um clique”, o método ensina processos sólidos de curadoria bibliográfica, síntese analítica e redação assistida — para que você produza com segurança, rigor e tranquilidade.
           </p>
           <div class="hero-cta-row" style="margin-top:28px; margin-bottom:0;">
-            <a href="https://ketry2003.github.io/metodo-ia-scholar/" target="_blank" rel="noopener noreferrer" data-href="vendas" class="btn btn-primary btn-lg">
-              Acessar Página de Venda
+            <a href="https://pay.hotmart.com/G107622723E?off=rh3amn4r&hotfeature=51&_hi=eyJjaWQiOiIxNzYwMDEwMTIwMjgyNzI5Mzk3NTA1NzU0MDQxOTAwIiwiYmlkIjoiMTc2MDAxMDEyMDI4MjcyOTM5NzUwNTc1NDA0MTkwMCIsInNpZCI6IjI0N2EyZjU4NTc4MTQyMmNhMzAxMGYxMDU4MTQ4ODlmIn0=.1795701402022&bid=1795701403721" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary btn-lg">
+              Comprar o Curso na Hotmart
             </a>
-            <a href="https://trendstech2024.kpages.online/captura" target="_blank" rel="noopener noreferrer" data-href="captura" class="btn btn-outline btn-lg">
-              Acessar Página de Captura
+            <a href="https://api.whatsapp.com/send?phone=5548984470357&text=Ol%C3%A1%20Ketry,%20vim%20pela%20p%C3%A1gina%20e%20quero%20tirar%20d%C3%BAvidas%20sobre%20o%20M%C3%A9todo%20IA%20Scholar" target="_blank" rel="noopener noreferrer" data-href="whatsapp" class="btn btn-outline btn-lg">
+              Falar com a Ketry no WhatsApp
             </a>
           </div>
         </div>
@@ -1024,11 +1068,22 @@
           <span class="section-kicker" style="color:#E3EBE8;">Método IA Scholar • Dra. Ketry Passos</span>
           <h2>Comece hoje a estruturar sua pesquisa com método e segurança</h2>
           <p>
-            Tenha acesso completo às aulas, aos materiais de apoio para download e à comunidade oficial do Método IA Scholar na Hotmart.
+            Tenha acesso completo às aulas, aos materiais de apoio para download e ao ambiente oficial do Método IA Scholar na Hotmart.
           </p>
-          <a href="https://trendstech2024.kpages.online/obrigado" target="_blank" rel="noopener noreferrer" data-href="obrigado" style="color:#E3EBE8; font-weight:600; font-size:0.95rem; text-decoration:underline;">
-            Já realizou seu cadastro? Acesse a página de obrigado &rarr;
-          </a>
+          <div class="final-links-stack">
+            <a href="https://trendstech2024.kpages.online/nova-pagina-79cbf33f-ac3d-4273-b4f0-7a2babad39ca" target="_blank" rel="noopener noreferrer" data-href="ebookVenda">
+              Acessar página de vendas do ebook (isca) &rarr;
+            </a>
+            <a href="https://hotmart.com/en/club/metodo-ia-scholar/products/8386504/content/y4Pdx12D4x?source=CLASS_MODULES_LIST" target="_blank" rel="noopener noreferrer" data-href="ebookDownload">
+              Fazer download do ebook gratuito &rarr;
+            </a>
+            <a href="https://trendstech2024.kpages.online/captura" target="_blank" rel="noopener noreferrer" data-href="captura">
+              Ir para a página de captura &rarr;
+            </a>
+            <a href="https://trendstech2024.kpages.online/obrigado" target="_blank" rel="noopener noreferrer" data-href="obrigado">
+              Ir para a página de obrigado &rarr;
+            </a>
+          </div>
         </div>
 
         <div class="checkout-box">
@@ -1037,14 +1092,17 @@
           <ul>
             <li>&#10003; Acesso completo aos 10 módulos do programa</li>
             <li>&#10003; Área de Downloads com prompts, guias e templates</li>
-            <li>&#10003; Acesso à Comunidade Exclusiva no Hotmart Club</li>
-            <li>&#10003; Garantia incondicional de 7 dias pela Hotmart</li>
+            <li>&#10003; Acesso à Área de Membros na Hotmart</li>
+            <li>&#10003; Suporte direto pelo WhatsApp da Dra. Ketry</li>
           </ul>
-          <a href="https://ketry2003.github.io/metodo-ia-scholar/" target="_blank" rel="noopener noreferrer" data-href="vendas" class="btn btn-primary btn-lg">
-            Ir para a Página de Venda &rarr;
+          <a href="https://pay.hotmart.com/G107622723E?off=rh3amn4r&hotfeature=51&_hi=eyJjaWQiOiIxNzYwMDEwMTIwMjgyNzI5Mzk3NTA1NzU0MDQxOTAwIiwiYmlkIjoiMTc2MDAxMDEyMDI4MjcyOTM5NzUwNTc1NDA0MTkwMCIsInNpZCI6IjI0N2EyZjU4NTc4MTQyMmNhMzAxMGYxMDU4MTQ4ODlmIn0=.1795701402022&bid=1795701403721" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary btn-lg">
+            Comprar o Curso (Checkout Hotmart) &rarr;
           </a>
-          <a href="https://trendstech2024.kpages.online/captura" target="_blank" rel="noopener noreferrer" data-href="captura" class="btn btn-secondary-dark">
-            Ir para a Página de Captura
+          <a href="https://app.hotmart.com/membership/metodo-ia-scholar/home" target="_blank" rel="noopener noreferrer" data-href="areaMembros" class="btn btn-secondary-dark">
+            Acessar Área de Membros
+          </a>
+          <a href="https://hotmart.com/pt-br/club/metodo-ia-scholar/products/8386504?from=EditProductPage" target="_blank" rel="noopener noreferrer" data-href="acessoSemAcesso" class="btn btn-secondary-dark">
+            Usuário sem Acesso: Página Hotmart Club
           </a>
         </div>
       </div>
@@ -1058,21 +1116,25 @@
         <strong style="color:#FFFFFF;">Método IA Scholar</strong> — Dra. Ketry Passos
       </div>
       <div class="footer-links">
-        <a href="https://ketry2003.github.io/metodo-ia-scholar/" target="_blank" rel="noopener noreferrer" data-href="vendas">Página de Venda</a>
-        <a href="https://trendstech2024.kpages.online/captura" target="_blank" rel="noopener noreferrer" data-href="captura">Página de Captura</a>
-        <a href="https://trendstech2024.kpages.online/obrigado" target="_blank" rel="noopener noreferrer" data-href="obrigado">Página de Obrigado</a>
-        <a href="https://hotmart.com/pt-br/club" target="_blank" rel="noopener noreferrer" data-href="comunidade">Comunidade Hotmart</a>
+        <a href="https://ketry2003.github.io/metodo-ia-scholar/" target="_blank" rel="noopener noreferrer" data-href="vendas">Página de Venda Externa</a>
+        <a href="https://pay.hotmart.com/G107622723E?off=rh3amn4r&hotfeature=51&_hi=eyJjaWQiOiIxNzYwMDEwMTIwMjgyNzI5Mzk3NTA1NzU0MDQxOTAwIiwiYmlkIjoiMTc2MDAxMDEyMDI4MjcyOTM5NzUwNTc1NDA0MTkwMCIsInNpZCI6IjI0N2EyZjU4NTc4MTQyMmNhMzAxMGYxMDU4MTQ4ODlmIn0=.1795701402022&bid=1795701403721" target="_blank" rel="noopener noreferrer" data-href="checkout">Checkout do Curso</a>
+        <a href="https://trendstech2024.kpages.online/captura" target="_blank" rel="noopener noreferrer" data-href="captura">Captura</a>
+        <a href="https://trendstech2024.kpages.online/obrigado" target="_blank" rel="noopener noreferrer" data-href="obrigado">Obrigado</a>
+        <a href="https://trendstech2024.kpages.online/nova-pagina-79cbf33f-ac3d-4273-b4f0-7a2babad39ca" target="_blank" rel="noopener noreferrer" data-href="ebookVenda">Ebook (Isca)</a>
+        <a href="https://hotmart.com/en/club/metodo-ia-scholar/products/8386504/content/y4Pdx12D4x?source=CLASS_MODULES_LIST" target="_blank" rel="noopener noreferrer" data-href="ebookDownload">Download Ebook</a>
+        <a href="https://app.hotmart.com/membership/metodo-ia-scholar/home" target="_blank" rel="noopener noreferrer" data-href="areaMembros">Área de Membros</a>
+        <a href="https://hotmart.com/pt-br/club/metodo-ia-scholar/products/8386504?from=EditProductPage" target="_blank" rel="noopener noreferrer" data-href="acessoSemAcesso">Sem Acesso</a>
       </div>
     </div>
   </footer>
 
   <!-- Botão Flutuante WhatsApp -->
-  <a href="https://wa.me/5548984470357?text=Ol%C3%A1%2C%20Dra.%20Ketry!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20M%C3%A9todo%20IA%20Scholar."
+  <a href="https://api.whatsapp.com/send?phone=5548984470357&text=Ol%C3%A1%20Ketry,%20vim%20pela%20p%C3%A1gina%20e%20quero%20tirar%20d%C3%BAvidas%20sobre%20o%20M%C3%A9todo%20IA%20Scholar"
      target="_blank" rel="noopener noreferrer"
      data-href="whatsapp"
      class="whatsapp-float"
-     aria-label="Falar com a Dra. Ketry no WhatsApp (+55 48 98447-0357)">
-    <span>Falar com a Dra. Ketry</span>
+     aria-label="Falar com a Ketry no WhatsApp">
+    <span>Falar com a Ketry no WhatsApp</span>
   </a>
 
   <!-- Sincronização automática dos links definidos em window.SCHOLAR_LINKS -->
