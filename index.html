@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Método IA Scholar | Dra. Ketry Passos — Produção Acadêmica com IA</title>
+  <meta name="description" content="Método IA Scholar: Guia completo de TCC, Dissertação, Tese e Artigos Científicos com Inteligência Artificial ética e rigor metodológico. Por Dra. Ketry Passos." />
+
+  <!-- Tipografia Moderna & Editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #F7F7F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE6;
+      --bg-dark: #141716;
+      --text-primary: #141716;
+      --text-secondary: #4A4F4D;
+      --text-muted: #6E7471;
+      --accent-forest: #163A32;
+      --accent-forest-hover: #0E2923;
+      --accent-terracotta: #B85D3B;
+      --accent-sage: #E3EBE8;
+      --border-light: #E2E0D8;
+      --border-strong: #C9C5B9;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-card: 0 4px 20px rgba(20, 23, 22, 0.04);
+      --shadow-elevated: 0 20px 44px rgba(20, 23, 22, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== HEADER ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 247, 245, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-forest);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-forest);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-forest);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-forest-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .btn-lg {
+      padding: 15px 28px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      padding: 72px 0 88px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-forest);
+      background: var(--accent-sage);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+      color: var(--text-primary);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-terracotta);
+    }
+
+    .hero-lead {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .metric strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      color: var(--text-primary);
+    }
+
+    .metric span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Card */
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .summary-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .summary-card-header h2 {
+      font-size: 1.65rem;
+    }
+
+    .pill-hotmart {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .check-icon {
+      color: var(--accent-forest);
+      font-weight: 700;
+    }
+
+    .summary-card .btn {
+      width: 100%;
+    }
+
+    .card-footnote {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* ==================== SECTIONS ==================== */
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 52px;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-terracotta);
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+    }
+
+    /* Bento Audience Grid */
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .bento-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .bento-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      color: var(--accent-forest);
+    }
+
+    .bento-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Curriculum List */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .module-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 18px;
+      align-items: start;
+      transition: border-color 0.2s ease;
+    }
+
+    .module-item:hover {
+      border-color: var(--accent-forest);
+    }
+
+    .module-badge {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-forest);
+      background: var(--accent-sage);
+      height: 44px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .module-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .module-item p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Hotmart Ecosystem Split */
+    .ecosystem-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .ecosystem-box h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 16px;
+    }
+
+    .ecosystem-box p {
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+    }
+
+    .ecosystem-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ecosystem-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .ecosystem-panel h3 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    /* Mentor Section */
+    .mentor-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .mentor-card {
+      background: var(--accent-forest);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 420px;
+    }
+
+    .mentor-card span {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+    }
+
+    .mentor-card h3 {
+      font-size: 2.35rem;
+      margin-top: 8px;
+    }
+
+    .mentor-card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .mentor-bio h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      margin-bottom: 20px;
+    }
+
+    .mentor-bio p {
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 88px 0;
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      margin-bottom: 18px;
+    }
+
+    .final-cta p {
+      color: #C4C9C7;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .checkout-box {
+      background: #1D2220;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .checkout-box h3 {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .checkout-box .sub {
+      font-size: 0.88rem;
+      color: #A7AEAB;
+      margin-bottom: 22px;
+    }
+
+    .checkout-box ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #E3E7E5;
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .checkout-box .btn-primary {
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--bg-dark);
+      margin-bottom: 10px;
+    }
+
+    .checkout-box .btn-primary:hover {
+      background: #EAECEB;
+    }
+
+    .checkout-box .btn-secondary-dark {
+      width: 100%;
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .checkout-box .btn-secondary-dark:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-dark);
+      color: #9CA3A0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 36px 0;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #163A32;
+      color: #FFFFFF;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(20, 23, 22, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .whatsapp-float:hover {
+      background: #0E2923;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .ecosystem-box,
+      .mentor-grid,
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-3,
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .ecosystem-box {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    CONFIGURAÇÃO CENTRALIZADA DE LINKS (PARA GITHUB PAGES)
+    Atualize os três links abaixo no objeto window.SCHOLAR_LINKS caso precise alterar alguma URL no futuro:
+    - checkout: Link oficial de checkout do produto na Hotmart
+    - comunidade: Link da comunidade / área de membros no Hotmart Club
+    - whatsapp: Link direto do WhatsApp da Dra. Ketry Passos
+  -->
+  <script>
+    window.SCHOLAR_LINKS = {
+      checkout: "https://pay.hotmart.com/U8525796",
+      comunidade: "https://hotmart.com/pt-br/club",
+      whatsapp: "https://wa.me/5547999999999?text=Ol%C3%A1%2C%20Dra.%20Ketry!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20M%C3%A9todo%20IA%20Scholar."
+    };
+  </script>
+
+  <!-- Cabeçalho -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">IA</div>
+        <div class="brand-text">
+          <strong>Método IA Scholar</strong>
+          <span>Dra. Ketry Passos</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#publico">Para quem é</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#comunidade">Comunidade Hotmart</a>
+        <a href="#autora">A Autora</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://hotmart.com/pt-br/club" target="_blank" rel="noopener noreferrer" data-href="comunidade" class="btn btn-outline">
+          Comunidade Hotmart
+        </a>
+        <a href="https://pay.hotmart.com/U8525796" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary">
+          Inscrever-se
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Guia de TCC, Dissertação e Tese com IA • Hotmart</span>
+          <h1>Produção científica com rigor metodológico e <em>Inteligência Artificial ética</em>.</h1>
+          <p class="hero-lead">
+            Aprenda o passo a passo criado pela <strong>Dra. Ketry Passos</strong> para estruturar projetos, conduzir revisões de literatura e redigir trabalhos acadêmicos com agilidade, integridade e zero alucinações bibliográficas.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://pay.hotmart.com/U8525796" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary btn-lg">
+              Garantir Acesso na Hotmart &rarr;
+            </a>
+            <a href="https://wa.me/5547999999999?text=Ol%C3%A1%2C%20Dra.%20Ketry!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20M%C3%A9todo%20IA%20Scholar." target="_blank" rel="noopener noreferrer" data-href="whatsapp" class="btn btn-outline btn-lg">
+              Falar com a Dra. Ketry no WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>10 Módulos</strong>
+              <span>Do projeto à banca final</span>
+            </div>
+            <div class="metric">
+              <strong>100% Ético</strong>
+              <span>Integridade e autoria</span>
+            </div>
+            <div class="metric">
+              <strong>Hotmart Club</strong>
+              <span>Aulas, materiais e comunidade</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Resumo do Programa -->
+        <aside class="summary-card">
+          <div class="summary-card-header">
+            <div>
+              <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-terracotta);">Programa Oficial</span>
+              <h2>Método IA Scholar</h2>
+            </div>
+            <span class="pill-hotmart">Acesso Imediato</span>
+          </div>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span><strong>Módulo 00: Comece Por Aqui</strong> — trilha de estudos, ambientação e guia inicial.</span>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span><strong>Revisão de Literatura &amp; Fichamentos</strong> — análise crítica de artigos reais sem inventar fontes.</span>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span><strong>Caderno de Prompts Acadêmicos</strong> — comandos validados para cada etapa da pesquisa.</span>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span><strong>Área de Downloads Exclusiva</strong> — mapas mentais, checklists, guias e templates.</span>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <span><strong>Comunidade no Hotmart Club</strong> — troca entre pesquisadores e suporte direto.</span>
+            </li>
+          </ul>
+
+          <a href="https://pay.hotmart.com/U8525796" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary btn-lg">
+            Acessar Checkout Oficial Hotmart
+          </a>
+          <p class="card-footnote">Pagamento processado com segurança pela Hotmart • Garantia de 7 dias</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Seção: Para quem é -->
+    <section id="publico" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Aplicação Prática na Pesquisa</span>
+          <h2>Desenvolvido para quem precisa escrever com profundidade e prazo</h2>
+          <p>
+            Usar IA sem método gera textos genéricos e referências falsas. O <strong>Método IA Scholar</strong> coloca você no comando científico da ferramenta em qualquer nível acadêmico.
+          </p>
+        </div>
+
+        <div class="bento-3">
+          <article class="bento-card">
+            <span class="bento-num">01</span>
+            <div>
+              <h3>Graduandos em TCC</h3>
+              <p>Delimite seu tema, formule o problema de pesquisa, organize o referencial teórico e vença o bloqueio da escrita sem depender de modelos prontos.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-num">02</span>
+            <div>
+              <h3>Mestrandos e Doutorandos</h3>
+              <p>Estruture revisões sistemáticas e de escopo, sintetize grandes volumes de literatura internacional e refine a argumentação da dissertação ou tese.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-num">03</span>
+            <div>
+              <h3>Pesquisadores e Docentes</h3>
+              <p>Acelere a elaboração de artigos científicos para periódicos, projetos de pesquisa e relatórios técnicos preservando 100% da sua autoria intelectual.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Grade Curricular -->
+    <section id="modulos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Estrutura do Curso</span>
+          <h2>10 módulos organizados na sequência real de uma pesquisa</h2>
+          <p>Cada aula foi desenhada para ser aplicada imediatamente no seu documento, desde a concepção do projeto até a preparação para a defesa.</p>
+        </div>
+
+        <div class="modules-grid">
+          <div class="module-item">
+            <div class="module-badge">M00</div>
+            <div>
+              <h3>Comece Por Aqui</h3>
+              <p>Boas-vindas, visão geral do método, organização do cronograma e acesso à Área de Downloads e à Comunidade Hotmart.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M01</div>
+            <div>
+              <h3>Ética, Integridade e Boas Práticas com IA</h3>
+              <p>Diretrizes acadêmicas para uso responsável de IA, prevenção de plágio, transparência e controle contra alucinações.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M02</div>
+            <div>
+              <h3>Engenharia de Prompts Científicos</h3>
+              <p>Como formular instruções precisas para obter respostas analíticas, críticas e adequadas ao rigor da sua área.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M03</div>
+            <div>
+              <h3>Tema, Problema, Justificativa e Objetivos</h3>
+              <p>Alinhamento metodológico entre pergunta norteadora, objetivo geral, objetivos específicos e hipóteses.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M04</div>
+            <div>
+              <h3>Busca em Bases Científicas e Estado da Arte</h3>
+              <p>Estratégias de busca com descritores, triagem de artigos verificados e mapeamento da produção científica atual.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M05</div>
+            <div>
+              <h3>Leitura Analítica e Matriz de Síntese</h3>
+              <p>Extração estruturada de objetivos, métodos, resultados e lacunas a partir dos PDFs da sua revisão bibliográfica.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M06</div>
+            <div>
+              <h3>Delineamento Metodológico</h3>
+              <p>Definição de abordagem, tipo de pesquisa, instrumentos de coleta, critérios de seleção e procedimentos de análise.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M07</div>
+            <div>
+              <h3>Redação Científica e Coesão Textual</h3>
+              <p>Construção de capítulos claros, impessoais e bem articulados, mantendo sua voz autoral em cada parágrafo.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M08</div>
+            <div>
+              <h3>Revisão Crítica, Normalização e Defesa</h3>
+              <p>Checklist final de qualidade acadêmica, conferência de citações e simulação de perguntas da banca examinadora.</p>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div class="module-badge">M09</div>
+            <div>
+              <h3>Área de Downloads, Bônus e Mentoria</h3>
+              <p>Templates, guias visuais, caderno de prompts atualizado e acompanhamento na comunidade oficial do curso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Ecossistema Hotmart -->
+    <section id="comunidade" class="section section-alt">
+      <div class="container">
+        <div class="ecosystem-box">
+          <div>
+            <span class="section-kicker">Ambiente Oficial na Hotmart</span>
+            <h2>Área de Membros, Downloads e Comunidade Exclusiva</h2>
+            <p>
+              Ao confirmar sua inscrição, você entra imediatamente no ambiente do <strong>Método IA Scholar</strong> dentro do <strong>Hotmart Club</strong>. Além das aulas e materiais complementares, você participa da nossa comunidade fechada para tirar dúvidas e acompanhar atualizações.
+            </p>
+            <div class="ecosystem-actions">
+              <a href="https://hotmart.com/pt-br/club" target="_blank" rel="noopener noreferrer" data-href="comunidade" class="btn btn-primary">
+                Acessar Comunidade Hotmart &rarr;
+              </a>
+              <a href="https://wa.me/5547999999999?text=Ol%C3%A1%2C%20Dra.%20Ketry!%20Gostaria%20de%20saber%20mais%20sobre%20o%20M%C3%A9todo%20IA%20Scholar." target="_blank" rel="noopener noreferrer" data-href="whatsapp" class="btn btn-outline">
+                Tirar Dúvidas no WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="ecosystem-panel">
+            <h3>Incluído no seu acesso:</h3>
+            <ul class="check-list" style="margin-bottom:0;">
+              <li>
+                <span class="check-icon">&#10003;</span>
+                <span>Aulas objetivas com demonstrações práticas em tela</span>
+              </li>
+              <li>
+                <span class="check-icon">&#10003;</span>
+                <span>Comunidade ativa integrada no Hotmart Club</span>
+              </li>
+              <li>
+                <span class="check-icon">&#10003;</span>
+                <span>Guias em PDF, mapas mentais e checklists para baixar</span>
+              </li>
+              <li>
+                <span class="check-icon">&#10003;</span>
+                <span>Certificado digital emitido pela plataforma Hotmart</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Autora -->
+    <section id="autora" class="section">
+      <div class="container mentor-grid">
+        <div class="mentor-card">
+          <div>
+            <span>Autora &amp; Professora</span>
+            <h3>Dra. Ketry Passos</h3>
+          </div>
+          <div class="mentor-card-footer">
+            Doutora, professora universitária e pesquisadora na área de Gestão da Informação, Metodologia Científica e Inteligência Artificial aplicada à pesquisa acadêmica.
+          </div>
+        </div>
+
+        <div class="mentor-bio">
+          <span class="section-kicker">Sobre a Mentora</span>
+          <h2>Experiência real de sala de aula, orientação e bancas acadêmicas</h2>
+          <p>
+            O <strong>Método IA Scholar</strong> foi criado pela <strong>Dra. Ketry Passos</strong> a partir da prática docente no ensino superior e na pós-graduação, acompanhando de perto os desafios de estudantes e pesquisadores na elaboração de TCCs, dissertações, teses e artigos científicos.
+          </p>
+          <p>
+            Em vez de promessas irreais de “trabalho pronto em um clique”, o método ensina processos sólidos de curadoria bibliográfica, síntese analítica e redação assistida — para que você produza com segurança, rigor e tranquilidade.
+          </p>
+          <div class="hero-cta-row" style="margin-top:28px; margin-bottom:0;">
+            <a href="https://pay.hotmart.com/U8525796" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary btn-lg">
+              Inscrever-se Agora na Hotmart
+            </a>
+            <a href="https://wa.me/5547999999999?text=Ol%C3%A1%2C%20Dra.%20Ketry!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20M%C3%A9todo%20IA%20Scholar." target="_blank" rel="noopener noreferrer" data-href="whatsapp" class="btn btn-outline btn-lg">
+              Conversar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Final: Checkout -->
+    <section id="inscricao" class="final-cta">
+      <div class="container final-grid">
+        <div>
+          <span class="section-kicker" style="color:#E3EBE8;">Inscrições Abertas • Hotmart</span>
+          <h2>Comece hoje a estruturar sua pesquisa com método e segurança</h2>
+          <p>
+            Tenha acesso completo às aulas, aos materiais de apoio para download e à comunidade oficial do Método IA Scholar na Hotmart.
+          </p>
+          <a href="https://wa.me/5547999999999?text=Ol%C3%A1%2C%20Dra.%20Ketry!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20antes%20de%20me%20inscrever%20no%20M%C3%A9todo%20IA%20Scholar." target="_blank" rel="noopener noreferrer" data-href="whatsapp" style="color:#E3EBE8; font-weight:600; font-size:0.95rem; text-decoration:underline;">
+            Ficou com alguma dúvida? Fale diretamente com a Dra. Ketry no WhatsApp &rarr;
+          </a>
+        </div>
+
+        <div class="checkout-box">
+          <h3>Método IA Scholar</h3>
+          <p class="sub">Guia de TCC, Dissertação e Tese com IA • Dra. Ketry Passos</p>
+          <ul>
+            <li>&#10003; Acesso completo aos 10 módulos do programa</li>
+            <li>&#10003; Área de Downloads com prompts, guias e templates</li>
+            <li>&#10003; Acesso à Comunidade Exclusiva no Hotmart Club</li>
+            <li>&#10003; Garantia incondicional de 7 dias pela Hotmart</li>
+          </ul>
+          <a href="https://pay.hotmart.com/U8525796" target="_blank" rel="noopener noreferrer" data-href="checkout" class="btn btn-primary btn-lg">
+            Ir para o Checkout da Hotmart &rarr;
+          </a>
+          <a href="https://hotmart.com/pt-br/club" target="_blank" rel="noopener noreferrer" data-href="comunidade" class="btn btn-secondary-dark">
+            Já sou aluno(a): Entrar na Comunidade Hotmart
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#FFFFFF;">Método IA Scholar</strong> — Dra. Ketry Passos
+      </div>
+      <div class="footer-links">
+        <a href="https://pay.hotmart.com/U8525796" target="_blank" rel="noopener noreferrer" data-href="checkout">Checkout Hotmart</a>
+        <a href="https://hotmart.com/pt-br/club" target="_blank" rel="noopener noreferrer" data-href="comunidade">Comunidade Hotmart</a>
+        <a href="https://wa.me/5547999999999?text=Ol%C3%A1%2C%20Dra.%20Ketry!" target="_blank" rel="noopener noreferrer" data-href="whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a href="https://wa.me/5547999999999?text=Ol%C3%A1%2C%20Dra.%20Ketry!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20M%C3%A9todo%20IA%20Scholar."
+     target="_blank" rel="noopener noreferrer"
+     data-href="whatsapp"
+     class="whatsapp-float"
+     aria-label="Falar com a Dra. Ketry no WhatsApp">
+    <span>Falar com a Dra. Ketry</span>
+  </a>
+
+  <!-- Sincronização automática dos links definidos em window.SCHOLAR_LINKS -->
+  <script>
+    document.querySelectorAll('[data-href]').forEach(function (el) {
+      var key = el.getAttribute('data-href');
+      if (window.SCHOLAR_LINKS && window.SCHOLAR_LINKS[key]) {
+        el.setAttribute('href', window.SCHOLAR_LINKS[key]);
+      }
+    });
+  </script>
+</body>
+</html>
